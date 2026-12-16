@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aquira</title>
-<meta name="claude:search" content="Company website for Aquira, an early-stage deep tech venture developing software that compares repeated vehicle-mounted ground-penetrating radar surveys to find underground water leaks. A white, navy and cobalt single page with a floating rounded nav bar, a simulated repeat-scan radar comparison, an interactive calculator for the water and energy cost of a hidden leak, a technical illustration of the survey vehicle, a validation plan, technical questions, a request for test partners and linked references. A startup landing page for utilities, research labs and energy agencies.">
+<meta name="claude:search" content="Company website for Aquira, an early-stage deep tech venture developing software that compares repeated vehicle-mounted ground-penetrating radar surveys to find underground water leaks. A white, navy and cobalt single page with a floating rounded nav bar, a simulated repeat-scan radar comparison, an interactive calculator for the water and energy cost of a hidden leak, a validation plan, technical questions, a request for test partners and linked references. A startup landing page for utilities, research labs and energy agencies.">
 <meta name="description" content="Aquira is developing software that compares repeated ground-penetrating radar surveys to help water utilities find underground leaks earlier.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -225,10 +225,7 @@ header{position:fixed;top:16px;left:0;right:0;z-index:10;display:flex;justify-co
 #how h2{max-width:16ch}
 #how .intro{display:grid;gap:18px;color:#b9c8ee}
 #how .intro p:last-child{color:#fff}
-.rig{margin-top:56px;background:rgba(255,255,255,.05);border-radius:28px;padding:18px 18px 14px}
-.rig svg{display:block;width:100%;height:auto}
-.rig p{font-size:14px;color:#8fa3d6;margin:8px 6px 0;max-width:none}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
 .step{background:rgba(255,255,255,.07);border-radius:28px;padding:30px;display:grid;gap:14px;align-content:start}
 .step .n{font:700 15px/1 var(--display);letter-spacing:.06em;color:#8fb0ff}
 .step h3{font-size:26px}.step p{color:#b9c8ee;font-size:16px}
@@ -254,39 +251,6 @@ header{position:fixed;top:16px;left:0;right:0;z-index:10;display:flex;justify-co
         <p>Aquira is developing the software needed to compare repeated vehicle-mounted surveys, identify changes beneath the road and prioritize suspected leaks for investigation.</p>
         <p>Our engineering challenge is to make that process reliable enough for routine use across an entire water network.</p>
       </div>
-    </div>
-    <div class="rig">
-      <svg viewBox="0 0 1100 420" role="img" aria-label="Technical illustration: a survey vehicle carrying a ground-penetrating radar array drives along a road above a buried water pipe with a small leak and a growing moisture plume">
-        <defs>
-          <radialGradient id="plume" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#5b8cff" stop-opacity=".85"/><stop offset="1" stop-color="#5b8cff" stop-opacity="0"/></radialGradient>
-          <pattern id="soil" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="5" cy="7" r="1.2" fill="#8fa3d6" fill-opacity=".35"/><circle cx="18" cy="19" r="1" fill="#8fa3d6" fill-opacity=".3"/></pattern>
-        </defs>
-        <rect x="0" y="150" width="1100" height="270" fill="url(#soil)"/>
-        <rect x="0" y="138" width="1100" height="14" fill="#8fa3d6" fill-opacity=".35"/>
-        <path d="M0 138H1100" stroke="#fff" stroke-width="2"/>
-        <ellipse cx="560" cy="300" rx="120" ry="70" fill="url(#plume)"/>
-        <rect x="0" y="290" width="1100" height="26" rx="13" fill="#0a1c44" stroke="#fff" stroke-width="2"/>
-        <path d="M0 303H1100" stroke="#fff" stroke-opacity=".35" stroke-dasharray="14 12"/>
-        <circle cx="560" cy="290" r="5" fill="#5b8cff" stroke="#fff" stroke-width="1.5"/>
-        <g fill="none" stroke="#5b8cff" stroke-width="2" stroke-linecap="round"><path d="M505 172a70 70 0 0 0 110 0"/><path d="M482 196a110 110 0 0 0 156 0" stroke-opacity=".7"/><path d="M460 222a150 150 0 0 0 200 0" stroke-opacity=".45"/></g>
-        <g transform="translate(360 44)">
-          <path d="M20 78V34q0-10 10-10h150q8 0 13 6l34 40h30q10 0 10 10v18H20z" fill="#0a1c44" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M150 34h28l28 34h-56z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
-          <circle cx="72" cy="80" r="15" fill="#0a1c44" stroke="#fff" stroke-width="2"/><circle cx="72" cy="80" r="4" fill="#fff"/>
-          <circle cx="222" cy="80" r="15" fill="#0a1c44" stroke="#fff" stroke-width="2"/><circle cx="222" cy="80" r="4" fill="#fff"/>
-          <rect x="112" y="82" width="74" height="12" rx="4" fill="#1549e6" stroke="#fff" stroke-width="1.5"/>
-          <path d="M300 60h44m-10-8 10 8-10 8" fill="none" stroke="#8fa3d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </g>
-        <g font-family="Figtree,Arial,sans-serif" font-size="15" fill="#d6e1ff">
-          <g stroke="#8fa3d6" stroke-width="1.2" fill="none"><path d="M509 132V20H240"/><path d="M690 196H800"/><path d="M660 322L800 356"/><path d="M200 303V250H130"/><path d="M40 138V96"/></g>
-          <text x="236" y="25" text-anchor="end">Radar array</text>
-          <text x="808" y="201">Radar pulses into the ground</text>
-          <text x="808" y="361">Moisture plume around a leak</text>
-          <text x="124" y="255" text-anchor="end">Water main</text>
-          <text x="40" y="88">Road surface</text>
-        </g>
-      </svg>
-      <p>Illustration, not to scale. It shows the concept, not an existing Aquira prototype.</p>
     </div>
     <div class="steps">
       <div class="step"><span class="n">01 — SCAN</span><h3>Scan</h3><p>A vehicle equipped with ground-penetrating radar surveys streets above buried water infrastructure, recording reflections from beneath the road surface.</p></div>
