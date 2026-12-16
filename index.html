@@ -4,251 +4,401 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aquira</title>
-<meta name="claude:search" content="Company website for Aquira, an early-stage deep tech venture building software that reads ground-penetrating radar to locate hidden water leaks from a moving vehicle. A white and blue single page with a floating rounded nav bar that widens to show its links as you scroll, and sections on hidden losses, approach, benefits, technology, a simulated radar comparison, supporters, questions and contact. A startup landing page for water utilities and investors.">
+<meta name="claude:search" content="Company website for Aquira, an early-stage deep tech venture developing software that compares repeated vehicle-mounted ground-penetrating radar surveys to find underground water leaks. A white, navy and cobalt single page with a floating rounded nav bar, a simulated repeat-scan radar comparison, an interactive calculator for the water and energy cost of a hidden leak, a technical illustration of the survey vehicle, a validation plan, technical questions, a request for test partners and linked references. A startup landing page for utilities, research labs and energy agencies.">
+<meta name="description" content="Aquira is developing software that compares repeated ground-penetrating radar surveys to help water utilities find underground leaks earlier.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Layout idea: white page, one blue. Centered three-word hero under a floating pill nav that widens on scroll; below it, wide left-aligned sections alternating white and pale blue. */
+/* Layout idea: white page, one blue. Centered hero under a floating pill nav; below it, editorial left-aligned sections alternating white, pale blue and one navy technology band. */
 :root{color-scheme:light;--bg:#ffffff;--tint:#eef4ff;--navy:#0a1c44;--text:#0a1c44;--muted:#52628a;--blue:#1549e6;--blue-deep:#0b2f9e;--line:#d9e3f7;
 --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--body:"Figtree","Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font:400 18px/1.6 var(--body);-webkit-font-smoothing:antialiased}
 .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-section{padding:104px 0}
-h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.025em;line-height:1.02;margin:0;text-wrap:balance}
-h2{font-size:clamp(36px,5.6vw,68px)}
-p{margin:0;max-width:60ch}
+section{padding:96px 0;scroll-margin-top:104px}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,58px)}
+p{margin:0;max-width:62ch}
 a{color:inherit}:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;background:var(--blue);color:#fff;font:600 16px/1 var(--body);text-decoration:none;transition:background .2s}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;background:var(--blue);color:#fff;font:600 16px/1 var(--body);text-decoration:none;transition:background .2s;border:0;cursor:pointer}
 .btn:hover{background:var(--blue-deep)}
 .btn.ghost{background:transparent;color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue)}.btn.ghost:hover{background:var(--tint)}
 .muted{color:var(--muted)}
-sup{font:600 11px/0 var(--body);color:var(--blue);margin-left:2px}
+.tag{display:inline-block;font:600 13px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--blue);background:var(--tint);padding:9px 14px;border-radius:999px}
+sup{font:600 11px/0 var(--body);color:var(--blue);margin-left:2px}sup a{text-decoration:none}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.copy{display:grid;gap:20px;justify-items:start}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-@media (max-width:700px){section{padding:72px 0}body{font-size:17px}}
+@media (max-width:860px){.split{grid-template-columns:1fr;gap:28px}}
+@media (max-width:700px){section{padding:68px 0}body{font-size:17px}}
 </style>
 </head>
 <body>
 
 <style>
 header{position:fixed;top:16px;left:0;right:0;z-index:10;display:flex;justify-content:center;padding:0 16px;pointer-events:none}
-.pill{pointer-events:auto;display:flex;align-items:center;gap:18px;padding:8px 8px 8px 20px;border-radius:999px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);box-shadow:0 0 0 1.5px var(--line),0 12px 32px rgba(10,28,68,.10)}
+.pill{pointer-events:auto;position:relative;display:flex;align-items:center;gap:18px;padding:8px 8px 8px 20px;border-radius:999px;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);box-shadow:0 0 0 1.5px var(--line),0 12px 32px rgba(10,28,68,.10)}
 .mark{display:flex;align-items:center;gap:10px;font:700 22px/1 var(--display);letter-spacing:-.03em;text-decoration:none;color:var(--navy)}
-.links{display:flex;gap:28px;padding:0 12px;white-space:nowrap;overflow:hidden;max-width:600px;opacity:1;transition:max-width .55s cubic-bezier(.2,.7,.2,1),padding .55s cubic-bezier(.2,.7,.2,1),margin .55s cubic-bezier(.2,.7,.2,1),opacity .3s .15s}
-.links a{font:500 16px/1 var(--body);text-decoration:none;color:var(--muted);padding:6px 0}.links a:hover{color:var(--blue)}
-.pill.top .links{max-width:0;padding:0;margin:0 -9px;opacity:0;visibility:hidden;transition:max-width .45s cubic-bezier(.2,.7,.2,1),padding .45s,margin .45s,opacity .2s,visibility 0s .45s}
+.links{display:flex;gap:24px;padding:0 10px;white-space:nowrap}
+.links a{font:500 15.5px/1 var(--body);text-decoration:none;color:var(--muted);padding:6px 0}.links a:hover{color:var(--blue)}
 .pill .btn{padding:12px 20px;font-size:15px}
-section{scroll-margin-top:88px}
-@media (max-width:760px){.links{display:none}}
+.menu{display:none;width:42px;height:42px;border-radius:50%;border:0;background:var(--tint);cursor:pointer;place-items:center;padding:0}
+@media (max-width:900px){
+  .menu{display:grid}
+  .links{display:none;position:absolute;top:calc(100% + 10px);left:0;right:0;flex-direction:column;gap:0;padding:10px 20px;background:#fff;border-radius:24px;box-shadow:0 0 0 1.5px var(--line),0 16px 36px rgba(10,28,68,.14)}
+  .links.open{display:flex}
+  .links a{padding:14px 0;font-size:17px;border-bottom:1.5px solid var(--line)}.links a:last-child{border-bottom:0}
+  .pill{gap:10px;padding-left:16px}
+}
 </style>
 <header>
-  <nav class="pill" id="pill" aria-label="Main">
+  <nav class="pill" aria-label="Main">
     <a class="mark" href="#top" aria-label="Aquira home">
       <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#1549e6"/><path d="M6 18a7 7 0 0 1 14 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M9.5 18a3.5 3.5 0 0 1 7 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M6 9h14" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
       aquira
     </a>
-    <div class="links">
-      <a href="#losses">problem</a>
-      <a href="#approach">approach</a>
-      <a href="#technology">technology</a>
-      <a href="#company">team</a>
-      <a href="#questions">questions</a>
+    <div class="links" id="links">
+      <a href="#how">How it works</a>
+      <a href="#energy">Energy impact</a>
+      <a href="#testing">Testing</a>
+      <a href="#team">Team</a>
+      <a href="#faq">FAQ</a>
     </div>
-    <a class="btn" href="#contact">talk to us</a>
+    <a class="btn" href="#contact">Contact</a>
+    <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 1h16M1 7h16M1 13h16" stroke="#1549e6" stroke-width="2" stroke-linecap="round"/></svg></button>
   </nav>
 </header>
 
 <style>
-#top{padding:168px 0 104px;text-align:center}
-#top h1{font-size:clamp(52px,10vw,132px);font-weight:700;letter-spacing:-.045em;line-height:.95}
+#top{padding:176px 0 88px;text-align:center}
+#top h1{font-size:clamp(46px,8.8vw,116px);font-weight:700;letter-spacing:-.03em;line-height:.98}
 #top h1 em{font-style:normal;color:var(--blue)}
-#top .lede{font-size:clamp(18px,2.1vw,22px);color:var(--muted);margin:28px auto 0;max-width:50ch}
-#top .btn{margin-top:34px}
-.mission{padding-top:72px;font:500 clamp(20px,2.6vw,28px)/1.3 var(--display);letter-spacing:-.015em;max-width:28ch;margin:0 auto;color:var(--navy)}
-@media (max-width:700px){#top{padding:132px 0 72px}}
+#top .lede{font-size:clamp(18px,2vw,21px);color:var(--muted);margin:28px auto 0;max-width:58ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px}
+.stage{margin:26px auto 0;font-size:15px;color:var(--muted)}
+.mission{padding-top:64px;font:500 clamp(20px,2.4vw,27px)/1.3 var(--display);letter-spacing:-.012em;max-width:30ch;margin:0 auto;color:var(--navy)}
+@media (max-width:700px){#top{padding:132px 0 64px}}
 </style>
 <section id="top">
   <div class="wrap">
     <h1>Find <em>hidden</em> leaks</h1>
-    <p class="lede">Aquira is building a way for water utilities to locate underground leaks from a moving vehicle, using ground-penetrating radar and software that reads it.</p>
-    <a class="btn" href="#contact">talk to us</a>
-    <p class="mission">The water a city makes should reach the people it was made for.</p>
+    <p class="lede">Aquira is developing software that compares ground-penetrating radar scans collected on repeated drives along the same street, helping water utilities identify where underground leaks may be developing.</p>
+    <div class="cta-row"><a class="btn" href="#how">See how it works</a><a class="btn ghost" href="#contact">Discuss a field test</a></div>
+    <p class="stage">In development · First controlled leak tests planned for early 2027</p>
+    <p class="mission">Every gallon lost underground carries the energy it took to deliver it.</p>
   </div>
 </section>
 
 <style>
 #losses{background:var(--tint)}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
-.split .copy{display:grid;gap:22px;justify-items:start}
-.pivot{font:600 clamp(22px,2.6vw,28px)/1.2 var(--display);letter-spacing:-.02em;color:var(--blue)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:72px}
-.stat{background:#fff;border-radius:28px;padding:30px}
-.stat b{display:block;font:700 clamp(40px,5.4vw,64px)/1 var(--display);letter-spacing:-.04em;color:var(--blue);font-variant-numeric:tabular-nums}
-.stat b small{font:600 .34em/1 var(--body);letter-spacing:0;color:var(--navy);margin-left:8px}
-.stat p{margin-top:14px;color:var(--muted);font-size:16px}
-@media (max-width:860px){.split{grid-template-columns:1fr;gap:32px}.stats{grid-template-columns:1fr}}
+.pivot{font:600 clamp(22px,2.5vw,28px)/1.22 var(--display);letter-spacing:-.015em;color:var(--blue)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:64px}
+.stat{background:#fff;border-radius:28px;padding:30px;display:grid;gap:12px;align-content:start}
+.stat b{display:block;font:700 clamp(34px,4.2vw,52px)/1 var(--display);letter-spacing:-.03em;color:var(--blue);font-variant-numeric:tabular-nums}
+.stat p{color:var(--navy);font-size:16px;line-height:1.45}
+.stat small{font-size:14px;color:var(--muted)}
+@media (max-width:860px){.stats{grid-template-columns:1fr}}
 </style>
 <section id="losses">
   <div class="wrap">
     <div class="split">
       <h2>Hidden losses</h2>
       <div class="copy">
-        <p>Every pipe network leaks. A leak that reaches the surface is repaired within hours. One that stays underground moves no pressure reading and can run for months, losing treated water the whole time.</p>
-        <p>The search for those leaks is still manual. Crews walk the streets at night with listening devices, and listening works poorly on deep pipes, plastic pipes and pipes that are not full.</p>
-        <p class="pivot">There is a faster way to search. Sense the water itself.</p>
-        <a class="btn" href="#approach">enter aquira</a>
+        <p>A small underground leak can run for months before anyone notices. By the time water reaches the street, thousands of gallons may already have been lost.</p>
+        <p>Utilities monitor flow and pressure to identify areas of concern. Finding the individual leak can still require crews to survey miles of pipe, often at night, using acoustic equipment that can struggle with plastic pipes and weak signals.</p>
+        <p class="pivot">What if we could find leaks by looking for the moisture they leave behind?</p>
       </div>
     </div>
     <div class="stats">
-      <div class="stat"><b>30<small>%</small></b><p>of the water utilities supply worldwide is lost or unaccounted for before it reaches a customer.<sup>1</sup></p></div>
-      <div class="stat"><b>6<small>bn gal / day</small></b><p>of treated water is lost through leaking pipes in the United States.<sup>2</sup></p></div>
-      <div class="stat"><b>125<small>years</small></b><p>is how long it takes to replace North American water mains at the current rate.<sup>3</sup></p></div>
+      <div class="stat"><b>6 billion gallons</b><p>of treated water were estimated to be lost every day in the United States.</p><small>ASCE, 2021<sup><a href="#ref-4">4</a></sup></small></div>
+      <div class="stat"><b>1,500 kWh</b><p>Typical electricity use per million gallons in an example surface-water drinking system.</p><small>U.S. EPA<sup><a href="#ref-3">3</a></sup></small></div>
+      <div class="stat"><b>432,000 gallons</b><p>Water lost from a 10-gallon-per-minute leak over 30 days.</p><small>Illustrative calculation</small></div>
     </div>
   </div>
 </section>
 
 <style>
-#approach .big{font:500 clamp(24px,3.3vw,40px)/1.22 var(--display);letter-spacing:-.022em;max-width:26ch;color:var(--navy)}
-#approach .big span{color:var(--blue)}
-#approach .copy{display:grid;gap:32px;justify-items:start}
-.benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:80px}
-.benefit{border:1.5px solid var(--line);border-radius:28px;padding:28px;display:grid;gap:18px;align-content:start}
-.benefit .ic{width:52px;height:52px;border-radius:50%;background:var(--tint);display:grid;place-items:center}
-.benefit h3{font-size:22px;letter-spacing:-.02em}
-.benefit ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--muted);font-size:16px;line-height:1.4}
-.benefit li{padding-left:18px;position:relative}
-.benefit li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--blue)}
-.aim{margin-top:22px;font-size:14px;color:var(--muted);max-width:none}
-@media (max-width:980px){.benefits{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:560px){.benefits{grid-template-columns:1fr}}
-</style>
-<section id="approach">
-  <div class="wrap">
-    <div class="copy">
-      <p class="big">Today a leak is found by the sound it makes, or by a specialist reading radar one site at a time. Aquira mounts the radar on a vehicle and <span>trains software to read the scans</span>, comparing each pass of a street with the last to find ground that has become wet.</p>
-      <a class="btn" href="#technology">meet our technology</a>
-    </div>
-    <div class="benefits">
-      <div class="benefit"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1549e6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Time</h3><ul><li>Find hidden leaks sooner</li><li>Survey by day, at road speed</li><li>No night shifts on foot</li></ul></div>
-      <div class="benefit"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1549e6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/></svg></div><h3>Water</h3><ul><li>Less treated water lost</li><li>Less energy spent replacing it</li><li>Fewer emergency repairs</li></ul></div>
-      <div class="benefit"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1549e6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18c4 0 4-12 8-12s4 12 8 12"/><circle cx="4" cy="18" r="1.5"/><circle cx="20" cy="18" r="1.5"/></svg></div><h3>Coverage</h3><ul><li>Any pipe material</li><li>Set by vehicle hours</li><li>Nothing installed in the network</li></ul></div>
-      <div class="benefit"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1549e6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.500-6-10a6 6 0 0 1 12 0c0 4.500-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg></div><h3>Precision</h3><ul><li>A location on a specific pipe</li><li>Crews confirm before digging</li><li>Pipe positions mapped on each pass</li></ul></div>
-    </div>
-    <p class="aim">These are the outcomes Aquira is designed for. The system is in development.</p>
-  </div>
-</section>
-
-<style>
-#technology{background:var(--navy);color:#fff}
-#technology h2{max-width:14ch}
-#technology .intro{color:#b9c8ee;margin-top:22px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:64px}
-.step{background:rgba(255,255,255,.07);border-radius:28px;padding:30px;display:grid;gap:14px;align-content:start}
-.step .n{width:44px;height:44px;border-radius:50%;background:var(--blue);display:grid;place-items:center;font:700 18px/1 var(--display)}
-.step h3{font-size:26px}.step p{color:#b9c8ee;font-size:16px}
-.perm{margin-top:20px;background:rgba(255,255,255,.07);border-radius:28px;padding:30px;display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:center}
-.perm p{color:#b9c8ee;font-size:16px}.perm h3{font-size:26px;margin-bottom:12px}
-.bars{display:grid;gap:16px}
-.bars .row{display:grid;grid-template-columns:84px 1fr 48px;gap:14px;align-items:center;font:500 15px/1 var(--body)}
-.bars .bar{height:14px;border-radius:999px;background:rgba(255,255,255,.1)}.bars .bar i{display:block;height:100%;border-radius:999px;min-width:6px}
-.bars small{grid-column:1/-1;color:#8fa3d6;font-size:13px}
-@media (max-width:860px){.steps,.perm{grid-template-columns:1fr}}
-</style>
-<section id="technology">
-  <div class="wrap">
-    <h2>Radar, read by software</h2>
-    <p class="intro">The hardware exists. Ground-penetrating radar has been in commercial use for decades, and vehicle-mounted arrays already survey roads, bridges and airports. What keeps radar out of everyday leak detection is the specialist who has to read every survey. That is the part we build.</p>
-    <div class="steps">
-      <div class="step"><span class="n">1</span><h3>Scan</h3><p>A radar array on a vehicle drives the pipe routes and records what lies beneath the road surface.</p></div>
-      <div class="step"><span class="n">2</span><h3>Read</h3><p>Machine-learning models interpret the scans and compare each pass with the last. Pipes and rocks stay the same. Newly wet ground does not.</p></div>
-      <div class="step"><span class="n">3</span><h3>Locate</h3><p>The utility receives a location on a specific pipe. A crew confirms it with tools it already owns, then repairs.</p></div>
-    </div>
-    <div class="perm">
-      <div><h3>Why water shows up</h3><p>Water changes how radar travels through soil more than almost anything else in the ground. That contrast is the signal, and it is there on plastic or metal pipe, at any pressure.</p></div>
-      <div class="bars" role="img" aria-label="Relative permittivity: air 1, dry sand about 3 to 6, water about 80">
-        <div class="row"><span>Air</span><div class="bar"><i style="width:1.25%;background:#8fa3d6"></i></div><span>1</span></div>
-        <div class="row"><span>Dry sand</span><div class="bar"><i style="width:7.5%;background:#fff"></i></div><span>3–6</span></div>
-        <div class="row"><span>Water</span><div class="bar"><i style="width:100%;background:#5b8cff"></i></div><span>~80</span></div>
-        <small>Relative permittivity</small>
-      </div>
-    </div>
-  </div>
-</section>
-
-<style>
-#change .head{display:grid;gap:20px;margin-bottom:48px}
-.scan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+#change .head{display:grid;gap:18px;margin-bottom:40px}
+#change .q{font:600 clamp(26px,3.2vw,40px)/1.1 var(--display);letter-spacing:-.02em;color:var(--blue)}
+.scan-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:18px}
 .scan-grid figure{margin:0;min-width:0}
-.scan-grid canvas{display:block;width:100%;aspect-ratio:300/170;border-radius:24px;background:var(--tint)}
-.scan-grid figcaption{margin-top:14px;display:grid;gap:2px}
+.scan-grid canvas,.scan-grid svg{display:block;width:100%;aspect-ratio:300/170;border-radius:22px;background:var(--tint)}
+.scan-grid figcaption{margin-top:14px;display:grid;gap:3px}
 .scan-grid figcaption b{font:600 19px/1.2 var(--display);letter-spacing:-.01em}
-.scan-grid figcaption span{color:var(--muted);font-size:15px}
-.note{margin-top:28px;font-size:14px;color:var(--muted);max-width:none}
-@media (max-width:820px){.scan-grid{grid-template-columns:1fr}}
+.scan-grid figcaption span{color:var(--muted);font-size:15px;line-height:1.4}
+.note{margin-top:26px;font-size:15px;color:var(--muted);max-width:80ch}
+@media (max-width:1000px){.scan-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.scan-grid{grid-template-columns:1fr}}
 </style>
 <section id="change">
   <div class="wrap">
     <div class="head">
-      <h2>Change starts underground</h2>
-      <p class="muted">A single radar image of a street is cluttered. Two images of the same street, taken at different times, make the question simpler: what changed?</p>
+      <h2>The same street, scanned twice.</h2>
+      <p class="muted">A single radar scan captures everything beneath the road. Pipes, rocks, pavement and surrounding soil. By scanning the same street again, we can ask a much simpler question.</p>
+      <p class="q">What changed?</p>
     </div>
+    <span class="tag">Simulated example</span>
     <div class="scan-grid">
-      <figure><canvas id="c1" width="300" height="170" role="img" aria-label="Simulated radar scan of a street, first pass"></canvas><figcaption><b>First pass</b><span>The baseline for this street</span></figcaption></figure>
-      <figure><canvas id="c2" width="300" height="170" role="img" aria-label="Simulated radar scan of the same street on a later pass"></canvas><figcaption><b>Later pass</b><span>The same street, scanned again</span></figcaption></figure>
-      <figure><canvas id="c3" width="300" height="170" role="img" aria-label="Difference between the two passes showing a single wet region"></canvas><figcaption><b>What changed</b><span>Everything static cancels out</span></figcaption></figure>
+      <figure><canvas id="c1" width="300" height="170" role="img" aria-label="Simulated radar scan of a street, baseline survey"></canvas><figcaption><b>Baseline survey</b><span>Radar reflections recorded along the original route</span></figcaption></figure>
+      <figure><canvas id="c2" width="300" height="170" role="img" aria-label="Simulated radar scan of the same street on a repeat survey"></canvas><figcaption><b>Repeat survey</b><span>A new anomaly appears beneath the road</span></figcaption></figure>
+      <figure><canvas id="c3" width="300" height="170" role="img" aria-label="Difference between the two simulated surveys showing one changed region"></canvas><figcaption><b>Detected change</b><span>A candidate location for further investigation</span></figcaption></figure>
+      <figure>
+        <svg viewBox="0 0 300 170" role="img" aria-label="Illustrative street map with a pipe route and one highlighted inspection area">
+          <rect width="300" height="170" fill="#eef4ff"/>
+          <g stroke="#ffffff" stroke-width="16" stroke-linecap="round" fill="none"><path d="M-10 52H310M-10 124H310M70 -10V180M190 -10V180"/></g>
+          <g stroke="#d9e3f7" stroke-width="1.5" fill="none"><path d="M-10 52H310M-10 124H310M70 -10V180M190 -10V180" stroke-dasharray="6 7"/></g>
+          <path d="M10 124H190V52H300" fill="none" stroke="#1549e6" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>
+          <circle cx="150" cy="124" r="24" fill="#1549e6" fill-opacity=".16" stroke="#1549e6" stroke-width="2"/>
+          <circle cx="150" cy="124" r="4" fill="#1549e6"/>
+          <text x="150" y="88" text-anchor="middle" font-family="Figtree,Arial,sans-serif" font-size="11" font-weight="600" fill="#0a1c44">Inspection area</text>
+          <text x="238" y="42" text-anchor="middle" font-family="Figtree,Arial,sans-serif" font-size="10" fill="#52628a">Water main</text>
+        </svg>
+        <figcaption><b>Prioritized inspection area</b><span>What a utility crew would receive. Illustrative map</span></figcaption>
+      </figure>
     </div>
-    <p class="note">Illustration with simulated data.</p>
+    <p class="note">All four images are illustrations built from simulated data, not survey results. Comparing aligned scans helps suppress unchanged features and highlight new anomalies.</p>
   </div>
 </section>
 
 <style>
-#company{background:var(--tint)}
-#company .copy{display:grid;gap:20px}
-.support{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px}
-.support span{background:#fff;border-radius:999px;padding:16px 26px;font:700 18px/1 var(--display);letter-spacing:-.01em;color:var(--navy)}
-.support .funded{background:var(--blue);color:#fff}
-.tl{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.tl li{background:#fff;border-radius:28px;padding:26px;display:grid;gap:10px}
-.tl time{font:600 14px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
-.tl span{font:600 21px/1.2 var(--display);letter-spacing:-.015em}
-.tl li.next{background:var(--blue);color:#fff}.tl li.next time{color:#cfdcff}
-@media (max-width:820px){.tl{grid-template-columns:1fr}}
+#energy{background:var(--tint)}
+.calc{margin-top:56px;background:#fff;border-radius:32px;padding:36px;display:grid;grid-template-columns:1fr 1.15fr;gap:44px;align-items:start}
+.calc h3{font-size:28px;margin-bottom:8px}
+.fields{display:grid;gap:18px;margin-top:22px}
+.field label{display:block;font:600 14px/1.3 var(--body);color:var(--navy);margin-bottom:7px}
+.field .in{display:flex;align-items:center;gap:10px}
+.field input{width:140px;font:600 19px/1 var(--body);color:var(--navy);padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;font-variant-numeric:tabular-nums}
+.field input:focus{outline:3px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+.field span{color:var(--muted);font-size:15px}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.out div{background:var(--tint);border-radius:22px;padding:22px}
+.out b{display:block;font:700 clamp(26px,3vw,38px)/1.05 var(--display);letter-spacing:-.03em;color:var(--blue);font-variant-numeric:tabular-nums}
+.out span{display:block;margin-top:8px;font-size:15px;color:var(--muted)}
+.tbl{width:100%;border-collapse:collapse;margin-top:22px;font-size:16px;font-variant-numeric:tabular-nums}
+.tbl th{text-align:left;font:600 13px/1.3 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:0 12px 10px 0}
+.tbl td{padding:11px 12px 11px 0;border-top:1.5px solid var(--line)}
+.tbl td:not(:first-child),.tbl th:not(:first-child){text-align:right;padding-right:0;padding-left:12px}
+.formula{margin-top:18px;font-size:14px;color:var(--muted);max-width:none}
+.formula code{font:500 14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--navy);background:var(--tint);padding:3px 8px;border-radius:8px}
+@media (max-width:900px){.calc{grid-template-columns:1fr;padding:26px;gap:30px}}
+@media (max-width:480px){.out{grid-template-columns:1fr}}
 </style>
-<section id="company">
+<section id="energy">
   <div class="wrap">
     <div class="split">
-      <h2>Built at MIT</h2>
+      <h2>Water leaks waste energy.</h2>
+      <div class="copy">
+        <p>Before drinking water reaches a tap, it must be sourced, treated, transported and pressurized. Every gallon lost through a leaking pipe carries an energy cost.<sup><a href="#ref-2">2</a></sup></p>
+        <p>Finding and repairing leaks earlier can reduce the volume of replacement water utilities need to produce and pump. You do not have to stop a pipe from ever leaking to reduce the impact. You can shorten the time it leaks.</p>
+        <p class="muted">Aquira aims to help utilities reduce both water losses and the energy required to operate their networks.</p>
+      </div>
+    </div>
+    <div class="calc">
+      <div>
+        <h3>What does one hidden leak cost?</h3>
+        <p class="muted" style="font-size:16px">Change the numbers to match a leak and a network.</p>
+        <div class="fields">
+          <div class="field"><label for="rate">Leak rate</label><div class="in"><input id="rate" type="number" inputmode="decimal" min="0" step="1" value="10"><span>gallons per minute</span></div></div>
+          <div class="field"><label for="days">Time undetected</label><div class="in"><input id="days" type="number" inputmode="decimal" min="0" step="1" value="30"><span>days</span></div></div>
+          <div class="field"><label for="intensity">Energy intensity of the system</label><div class="in"><input id="intensity" type="number" inputmode="decimal" min="0" step="50" value="1500"><span>kWh per million gallons</span></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="out" aria-live="polite">
+          <div><b id="o-water"></b><span>gallons of water lost</span></div>
+          <div><b id="o-energy"></b><span>kWh of associated energy</span></div>
+        </div>
+        <table class="tbl">
+          <thead><tr><th>Time undetected</th><th>Water lost</th><th>Associated energy</th></tr></thead>
+          <tbody id="o-rows"></tbody>
+        </table>
+        <p class="formula"><code>E = Q × 1,440 × t × I ÷ 1,000,000</code> where Q is the leak rate in gallons per minute, t the duration in days and I the energy intensity in kWh per million gallons.</p>
+      </div>
+    </div>
+    <p class="note">Illustrative calculation. The default uses the U.S. EPA's example of 1,500 kWh per million gallons for a surface-water system; actual energy use varies considerably between utilities.<sup><a href="#ref-3">3</a></sup> Associated energy is not equivalent to guaranteed electricity savings.</p>
+  </div>
+</section>
+
+<style>
+#how{background:var(--navy);color:#fff}
+#how h2{max-width:16ch}
+#how .intro{display:grid;gap:18px;color:#b9c8ee}
+#how .intro p:last-child{color:#fff}
+.rig{margin-top:56px;background:rgba(255,255,255,.05);border-radius:28px;padding:18px 18px 14px}
+.rig svg{display:block;width:100%;height:auto}
+.rig p{font-size:14px;color:#8fa3d6;margin:8px 6px 0;max-width:none}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
+.step{background:rgba(255,255,255,.07);border-radius:28px;padding:30px;display:grid;gap:14px;align-content:start}
+.step .n{font:700 15px/1 var(--display);letter-spacing:.06em;color:#8fb0ff}
+.step h3{font-size:26px}.step p{color:#b9c8ee;font-size:16px}
+.perm{margin-top:20px;background:rgba(255,255,255,.07);border-radius:28px;padding:32px;display:grid;grid-template-columns:1fr 1.1fr;gap:44px;align-items:start}
+.perm p{color:#b9c8ee;font-size:16px}.perm h3{font-size:26px;margin-bottom:14px}
+.perm .txt{display:grid;gap:14px}
+.bars{display:grid;gap:16px}
+.bars h4{margin:0;font:600 15px/1.3 var(--body);color:#fff}
+.bars .what{font-size:14px;color:#8fa3d6;margin-top:-8px}
+.bars .row{display:grid;grid-template-columns:84px 1fr 48px;gap:14px;align-items:center;font:500 15px/1 var(--body)}
+.bars .bar{height:14px;border-radius:999px;background:rgba(255,255,255,.1)}.bars .bar i{display:block;height:100%;border-radius:999px;min-width:6px}
+.bars small{color:#8fa3d6;font-size:13px;line-height:1.5}
+.limits{margin-top:20px;border:1.5px solid rgba(255,255,255,.18);border-radius:28px;padding:26px 32px;color:#d6e1ff;font-size:16px;max-width:none}
+.limits b{color:#fff}
+@media (max-width:860px){.steps,.perm{grid-template-columns:1fr}}
+</style>
+<section id="how">
+  <div class="wrap">
+    <div class="split">
+      <h2>Detecting change beneath the surface</h2>
+      <div class="intro">
+        <p>Ground-penetrating radar is already used to investigate buried infrastructure. Published research has also demonstrated its potential to identify moisture associated with leaking pipes.<sup><a href="#ref-5">5</a>,<a href="#ref-6">6</a>,<a href="#ref-7">7</a></sup></p>
+        <p>Aquira is developing the software needed to compare repeated vehicle-mounted surveys, identify changes beneath the road and prioritize suspected leaks for investigation.</p>
+        <p>Our engineering challenge is to make that process reliable enough for routine use across an entire water network.</p>
+      </div>
+    </div>
+    <div class="rig">
+      <svg viewBox="0 0 1100 420" role="img" aria-label="Technical illustration: a survey vehicle carrying a ground-penetrating radar array drives along a road above a buried water pipe with a small leak and a growing moisture plume">
+        <defs>
+          <radialGradient id="plume" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#5b8cff" stop-opacity=".85"/><stop offset="1" stop-color="#5b8cff" stop-opacity="0"/></radialGradient>
+          <pattern id="soil" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="5" cy="7" r="1.2" fill="#8fa3d6" fill-opacity=".35"/><circle cx="18" cy="19" r="1" fill="#8fa3d6" fill-opacity=".3"/></pattern>
+        </defs>
+        <rect x="0" y="150" width="1100" height="270" fill="url(#soil)"/>
+        <rect x="0" y="138" width="1100" height="14" fill="#8fa3d6" fill-opacity=".35"/>
+        <path d="M0 138H1100" stroke="#fff" stroke-width="2"/>
+        <ellipse cx="560" cy="300" rx="120" ry="70" fill="url(#plume)"/>
+        <rect x="0" y="290" width="1100" height="26" rx="13" fill="#0a1c44" stroke="#fff" stroke-width="2"/>
+        <path d="M0 303H1100" stroke="#fff" stroke-opacity=".35" stroke-dasharray="14 12"/>
+        <circle cx="560" cy="290" r="5" fill="#5b8cff" stroke="#fff" stroke-width="1.5"/>
+        <g fill="none" stroke="#5b8cff" stroke-width="2" stroke-linecap="round"><path d="M505 172a70 70 0 0 0 110 0"/><path d="M482 196a110 110 0 0 0 156 0" stroke-opacity=".7"/><path d="M460 222a150 150 0 0 0 200 0" stroke-opacity=".45"/></g>
+        <g transform="translate(360 44)">
+          <path d="M20 78V34q0-10 10-10h150q8 0 13 6l34 40h30q10 0 10 10v18H20z" fill="#0a1c44" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M150 34h28l28 34h-56z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="72" cy="80" r="15" fill="#0a1c44" stroke="#fff" stroke-width="2"/><circle cx="72" cy="80" r="4" fill="#fff"/>
+          <circle cx="222" cy="80" r="15" fill="#0a1c44" stroke="#fff" stroke-width="2"/><circle cx="222" cy="80" r="4" fill="#fff"/>
+          <rect x="112" y="82" width="74" height="12" rx="4" fill="#1549e6" stroke="#fff" stroke-width="1.5"/>
+          <path d="M300 60h44m-10-8 10 8-10 8" fill="none" stroke="#8fa3d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g font-family="Figtree,Arial,sans-serif" font-size="15" fill="#d6e1ff">
+          <g stroke="#8fa3d6" stroke-width="1.2" fill="none"><path d="M509 132V20H240"/><path d="M690 196H800"/><path d="M660 322L800 356"/><path d="M200 303V250H130"/><path d="M40 138V96"/></g>
+          <text x="236" y="25" text-anchor="end">Radar array</text>
+          <text x="808" y="201">Radar pulses into the ground</text>
+          <text x="808" y="361">Moisture plume around a leak</text>
+          <text x="124" y="255" text-anchor="end">Water main</text>
+          <text x="40" y="88">Road surface</text>
+        </g>
+      </svg>
+      <p>Illustration, not to scale. It shows the concept, not an existing Aquira prototype.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="n">01 — SCAN</span><h3>Scan</h3><p>A vehicle equipped with ground-penetrating radar surveys streets above buried water infrastructure, recording reflections from beneath the road surface.</p></div>
+      <div class="step"><span class="n">02 — COMPARE</span><h3>Compare</h3><p>Our software is designed to align successive surveys and identify changes in the radar signal that may indicate increased soil moisture.</p></div>
+      <div class="step"><span class="n">03 — VERIFY</span><h3>Verify</h3><p>Suspected leak locations are prioritized for inspection. Utility crews investigate each location using existing verification methods before deciding whether to excavate.</p></div>
+    </div>
+    <div class="perm">
+      <div class="txt">
+        <h3>Why moisture shows up on radar</h3>
+        <p>Water has a much higher relative permittivity than dry soil. As moisture accumulates around a leaking pipe, it changes the speed and reflection of radar waves travelling through the ground.</p>
+        <p>This provides a potential way to identify leaks without relying on the sound they produce, including in plastic pipes where acoustic detection can be challenging.</p>
+      </div>
+      <div class="bars" role="img" aria-label="Relative permittivity of materials: air 1, dry sand about 3 to 6, water about 80">
+        <h4>Relative permittivity</h4>
+        <p class="what">How strongly a material slows a radar wave.</p>
+        <div class="row"><span>Air</span><div class="bar"><i style="width:1.25%;background:#8fa3d6"></i></div><span>1</span></div>
+        <div class="row"><span>Dry sand</span><div class="bar"><i style="width:7.5%;background:#fff"></i></div><span>3–6</span></div>
+        <div class="row"><span>Water</span><div class="bar"><i style="width:100%;background:#5b8cff"></i></div><span>~80</span></div>
+        <small>These are properties of the pure materials. Soil wetted by a leak sits between dry sand and water, so the figures do not describe detection performance.</small>
+      </div>
+    </div>
+    <p class="limits"><b>Limits we design around.</b> Radar performance depends on soil composition, moisture, electrical conductivity and pipe depth. Our initial testing will focus on relatively dry ground and shallow water infrastructure.</p>
+  </div>
+</section>
+
+<style>
+#testing .copy{gap:18px}
+.plan{width:100%;border-collapse:collapse;margin-top:52px;font-size:17px}
+.plan th{text-align:left;font:600 13px/1.3 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:0 20px 14px 0}
+.plan td{padding:18px 20px 18px 0;border-top:1.5px solid var(--line);vertical-align:top}
+.plan td:first-child{font:600 19px/1.3 var(--display);letter-spacing:-.01em;width:42%}
+.plan td:last-child{color:var(--muted)}
+.cond{margin-top:44px;display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:start}
+.cond h3{font-size:24px}
+.cond ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px}
+.cond li{border:1.5px solid var(--line);border-radius:999px;padding:10px 16px;font-size:15.5px;color:var(--navy)}
+@media (max-width:860px){.cond{grid-template-columns:1fr;gap:18px}.plan td:first-child{width:auto}}
+@media (max-width:560px){.plan thead{display:none}.plan td{display:block;padding:0;border:0}.plan tr{display:block;padding:16px 0;border-top:1.5px solid var(--line)}.plan td:last-child{margin-top:4px}}
+</style>
+<section id="testing">
+  <div class="wrap">
+    <div class="split">
+      <h2>What we're testing</h2>
+      <div class="copy">
+        <p>Published research has established the potential of ground-penetrating radar to detect changes associated with underground water leakage.<sup><a href="#ref-5">5</a>,<a href="#ref-6">6</a></sup></p>
+        <p>We are investigating whether repeated vehicle-mounted surveys can identify those changes accurately and consistently enough for routine utility operations.</p>
+        <p class="muted">Our first controlled experiments are planned for early 2027, beginning with buried pipes, known leak locations and repeat surveys under different conditions.</p>
+      </div>
+    </div>
+    <table class="plan">
+      <thead><tr><th>Research question</th><th>Proposed measurement</th></tr></thead>
+      <tbody>
+        <tr><td>Can we detect a leak?</td><td>Percentage of known leaks detected</td></tr>
+        <tr><td>How accurately can we locate it?</td><td>Distance between predicted and actual leak locations</td></tr>
+        <tr><td>How often are we wrong?</td><td>False alerts per mile surveyed</td></tr>
+        <tr><td>How quickly can we survey?</td><td>Usable miles surveyed per hour</td></tr>
+        <tr><td>How robust is the method?</td><td>Performance across different soil, moisture and depth conditions</td></tr>
+        <tr><td>What is the potential energy benefit?</td><td>Estimated electricity avoided through earlier repairs</td></tr>
+      </tbody>
+    </table>
+    <div class="cond">
+      <h3>Conditions we plan to vary</h3>
+      <ul>
+        <li>Leaking and intact pipes</li><li>Rainfall and irrigation</li><li>Different leak rates</li><li>Different pipe depths</li><li>Changes in vehicle speed</li><li>Small deviations in the vehicle's path</li><li>Leaks that existed before the baseline survey</li>
+      </ul>
+    </div>
+    <p class="note">These are proposed measurements. The experimental design is still being finalized.</p>
+  </div>
+</section>
+
+<style>
+#team{background:var(--tint)}
+.cred{margin-top:6px;background:#fff;border-radius:22px;padding:20px 24px;font-size:16px;color:var(--navy);max-width:none}
+</style>
+<section id="team">
+  <div class="wrap">
+    <div class="split">
+      <h2>The team behind Aquira</h2>
       <div class="copy">
         <p>Aquira is three co-founders who met at MIT. Our backgrounds cover physics, mathematics and artificial intelligence, the skills that geophysical signal interpretation requires.</p>
-        <p class="muted">We are at an early stage. The physics is established in published laboratory and test-bed studies.<sup>4</sup> Automated interpretation from a moving vehicle is what we are building and testing.</p>
-        <div class="support"><span class="funded">Funded by MIT</span><span>MIT DesignX</span><span>StartMIT</span></div>
+        <p class="muted">We are at an early stage. The physics is established in published laboratory and test-bed studies. Automated interpretation of repeated surveys from a moving vehicle is what we are building and testing.</p>
+        <p class="cred">Aquira has received two early-stage grants through MIT programs and has been selected for MIT DesignX and StartMIT.</p>
       </div>
     </div>
   </div>
 </section>
 
 <style>
-#questions .split{grid-template-columns:.8fr 1.2fr}
+#faq .split{grid-template-columns:.8fr 1.2fr}
 .faq{display:grid;gap:12px}
 .faq details{border:1.5px solid var(--line);border-radius:24px;padding:0 26px}
 .faq details[open]{border-color:var(--blue)}
-.faq summary{list-style:none;cursor:pointer;padding:22px 0;font:600 20px/1.25 var(--display);letter-spacing:-.015em;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.faq summary{list-style:none;cursor:pointer;padding:22px 0;font:600 20px/1.25 var(--display);letter-spacing:-.012em;display:flex;justify-content:space-between;gap:20px;align-items:center}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;background:var(--tint);color:var(--blue);display:grid;place-items:center;font:500 22px/1 var(--body)}
 .faq details[open] summary::after{content:"–"}
 .faq p{padding:0 0 24px;color:var(--muted);font-size:17px}
-@media (max-width:860px){#questions .split{grid-template-columns:1fr}}
+@media (max-width:860px){#faq .split{grid-template-columns:1fr}}
 </style>
-<section id="questions">
+<section id="faq">
   <div class="wrap">
     <div class="split">
-      <h2>Fair questions</h2>
+      <h2>Technical questions</h2>
       <div class="faq">
-        <details open><summary>Is ground-penetrating radar not already used for leaks?</summary><p>It is, by hand, for spot checks. A specialist has to walk the survey and read the data, which is too slow and costly for routine use. Aquira automates the survey and the reading.</p></details>
-        <details><summary>Does it replace leak-detection crews?</summary><p>No. It tells them where to look. Confirming a leak and repairing it stay with people.</p></details>
-        <details><summary>How does it fit with zone meters, pressure sensors and satellites?</summary><p>Those tools show which area is losing water. Aquira is designed to take that area and narrow it to a location on a pipe, so they work as a trigger for a survey.</p></details>
-        <details><summary>Does radar work in every kind of ground?</summary><p>No. Salt and clay absorb radar. We are starting with dry ground and shallow pipes, and evaluating other geophysical sensors, such as electromagnetic induction, for conductive soil.</p></details>
+        <details open><summary>How do you distinguish a leaking pipe from rain or irrigation?</summary><p>A change in soil moisture alone cannot establish its source. Our testing will evaluate how spatial patterns, changes over time and proximity to known infrastructure can help distinguish suspected leaks from other sources of moisture.</p></details>
+        <details><summary>What happens if a leak already existed during the first survey?</summary><p>A persistent leak that produces little change between surveys may be difficult to identify through change detection alone. Our initial research focuses on leaks that develop or evolve between successive surveys.</p></details>
+        <details><summary>How accurately can you locate a leak?</summary><p>We have not yet established field localization accuracy. Our controlled experiments will measure the distance between identified anomalies and known leak locations.</p></details>
+        <details><summary>Does the technology work in every soil type?</summary><p>No. Electrically conductive soils, including some clay-rich and saline environments, can significantly reduce radar penetration. We are initially focusing on relatively dry, low-conductivity ground.</p></details>
+        <details><summary>How is this different from existing ground-penetrating radar surveys?</summary><p>Existing research has demonstrated the potential of radar for leak investigation. Aquira is developing an automated workflow for aligning and comparing repeated vehicle-mounted surveys across larger networks.</p></details>
+        <details><summary>How does it fit with zone meters, pressure sensors and satellites?</summary><p>Those tools show which area is losing water. Aquira is designed to take that area and narrow it to locations worth inspecting, so they work as a trigger for a survey.</p></details>
+        <details><summary>Does Aquira replace existing leak-detection crews?</summary><p>No. Aquira is designed to help crews prioritize where to investigate, while verification and repair remain with the utility.</p></details>
+        <details><summary>How frequently must a street be surveyed?</summary><p>The appropriate survey frequency will depend on network conditions, leakage risk and the cost of repeated surveys. Establishing that relationship is part of our planned validation.</p></details>
       </div>
     </div>
   </div>
@@ -256,24 +406,25 @@ section{scroll-margin-top:88px}
 
 <style>
 #contact{padding-top:0}
-.cta{background:var(--blue);color:#fff;border-radius:40px;padding:72px 56px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:end}
-.cta h2{font-size:clamp(40px,6.4vw,84px);font-weight:700;letter-spacing:-.04em}
-.cta p{color:#d6e1ff;margin-top:20px;max-width:40ch}
+.cta{background:var(--blue);color:#fff;border-radius:40px;padding:68px 56px;display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:end}
+.cta h2{font-size:clamp(36px,5.4vw,70px);font-weight:700;letter-spacing:-.03em}
+.cta p{color:#d6e1ff;margin-top:20px;max-width:46ch}
 .cta dl{margin:0;display:grid;gap:22px}
 .cta dt{font:600 13px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:#b9ccff;margin-bottom:8px}
-.cta dd{margin:0;font:600 22px/1.2 var(--display);letter-spacing:-.01em}
+.cta dd{margin:0;font:600 21px/1.2 var(--display);letter-spacing:-.01em}
 .todo{display:inline-block;font:500 16px/1 var(--body);padding:10px 14px;border-radius:999px;border:1.5px dashed #fff}
-@media (max-width:860px){.cta{grid-template-columns:1fr;padding:48px 28px;border-radius:32px}}
+@media (max-width:860px){.cta{grid-template-columns:1fr;padding:44px 28px;border-radius:32px}}
 </style>
 <section id="contact">
   <div class="wrap">
     <div class="cta">
       <div>
-        <h2>Talk to us</h2>
-        <p>We want to hear from water utilities, network operators, leak-detection contractors, geophysicists and investors.</p>
+        <h2>Help us test Aquira.</h2>
+        <p>We are looking to work with U.S. utilities, national laboratories and research teams with access to controlled leak facilities, buried-pipe test beds or documented leak locations.</p>
+        <p>Our goal is to evaluate repeat-pass radar surveys against known ground conditions and existing leak-detection methods.</p>
       </div>
       <dl>
-        <div><dt>Email</dt><dd><span class="todo">[add contact email]</span></dd></div>
+        <div><dt>Discuss a field test</dt><dd><span class="todo">[add contact email]</span></dd></div>
         <div><dt>Location</dt><dd>Boston, Massachusetts</dd></div>
       </dl>
     </div>
@@ -281,28 +432,55 @@ section{scroll-margin-top:88px}
 </section>
 
 <style>
-footer{padding:8px 0 64px;color:var(--muted);font-size:14px}
-footer .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px;padding-bottom:24px;margin-bottom:24px;border-bottom:1.5px solid var(--line)}
-footer ol{margin:0;padding-left:18px;display:grid;gap:6px;font-size:13px;line-height:1.5;max-width:100ch}
+#references{padding-top:0}
+#references h2{font-size:clamp(26px,3vw,36px)}
+.refs{margin:28px 0 0;padding-left:22px;display:grid;gap:12px;font-size:14px;line-height:1.55;color:var(--muted);max-width:100ch}
+.refs li{scroll-margin-top:110px}
+.refs a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}
+.refs b{color:var(--navy);font-weight:600}
+footer{padding:28px 0 56px;color:var(--muted);font-size:14px}
+footer .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px;padding-top:24px;border-top:1.5px solid var(--line)}
 </style>
+<section id="references">
+  <div class="wrap">
+    <h2>Research &amp; references</h2>
+    <ol class="refs">
+      <li id="ref-1"><b>U.S. Department of Energy, Federal Energy Management Program.</b> <a href="https://www.energy.gov/cmei/femp/water-efficient-technology-opportunity-distribution-system-leak-detection">Water-Efficient Technology Opportunity: Distribution System Leak Detection</a>. Existing leak-detection technologies, including ground-penetrating radar.</li>
+      <li id="ref-2"><b>U.S. Department of Energy, Federal Energy Management Program.</b> <a href="https://www.energy.gov/cmei/femp/best-management-practice-3-distribution-system-audits-leak-detection-and-repair">Best Management Practice #3: Distribution System Audits, Leak Detection, and Repair</a>.</li>
+      <li id="ref-3"><b>U.S. Environmental Protection Agency.</b> <a href="https://19january2021snapshot.epa.gov/sites/static/files/2015-04/documents/epa816f13004.pdf">Strategies for Saving Energy at Public Water Systems</a> (EPA 816-F-13-004). Source of the 1,500 kWh per million gallons example.</li>
+      <li id="ref-4"><b>American Society of Civil Engineers.</b> 2021 Report Card for America's Infrastructure, Drinking Water. Source of the estimate of 6 billion gallons of treated water lost per day.</li>
+      <li id="ref-5"><b>Lai, Chang, Sham and Pang (2016).</b> <a href="https://doi.org/10.1016/j.tust.2015.10.017">Perturbation mapping of water leak in buried water pipes via laboratory validation experiments with high-frequency ground penetrating radar</a>. Tunnelling and Underground Space Technology, 52, 157–167. Laboratory experiments with metallic and PVC pipes.</li>
+      <li id="ref-6"><b>Cheung and Lai (2019).</b> <a href="http://hdl.handle.net/10397/93549">Field validation of water-pipe leakage detection through spatial and time-lapse analysis of GPR wave velocity</a>. Near Surface Geophysics, 17(3), 231–246. Time-lapse radar in a full-scale test facility.</li>
+      <li id="ref-7"><b>Yu, Ye, Zheng, Zhang and Shen (2024).</b> Automatic detection of water pipeline leakage via unsupervised learning applied on ground penetrating radar data. Journal of Hydroinformatics, 26(11), 2867–2882. Prior research into automated interpretation.</li>
+    </ol>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
-    <div class="top"><span class="mark" style="font-size:20px">aquira</span><span>© 2026 Aquira · Boston, Massachusetts</span><span>Funded by MIT · Supported by MIT DesignX and StartMIT</span></div>
-    <ol>
-      <li>Liemberger and Wyatt, as reported by the International Water Association's The Source. The figure covers all non-revenue water, of which leakage is one part.</li>
-      <li>American Society of Civil Engineers, 2021 Infrastructure Report Card, Drinking Water.</li>
-      <li>Folkman, Utah State University, 2018, Water Main Break Rates in the USA and Canada: 0.8% of mains replaced a year.</li>
-      <li>Lai et al., 2016; Cheung and Lai, 2019, Hong Kong Polytechnic University.</li>
-    </ol>
+    <div class="top"><span class="mark" style="font-size:20px">aquira</span><span>© 2026 Aquira · Boston, Massachusetts</span></div>
   </div>
 </footer>
 
 <script>
 (function(){
-  /* Nav pill: logo and "talk to us" at the top of the page; the section links slide out once you scroll */
-  var pill=document.getElementById('pill');
-  function nav(){pill.classList.toggle('top',scrollY<80)}
-  addEventListener('scroll',nav,{passive:true});nav();
+  /* Mobile menu */
+  var menu=document.getElementById('menu'),links=document.getElementById('links');
+  menu.addEventListener('click',function(){var o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+  links.addEventListener('click',function(e){if(e.target.tagName==='A'){links.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
+
+  /* Leak calculator: E = Q x 1440 x t x I / 1e6 */
+  var $=function(i){return document.getElementById(i)},nf=new Intl.NumberFormat('en-US',{maximumFractionDigits:1}),nf0=new Intl.NumberFormat('en-US',{maximumFractionDigits:0});
+  var spans=[['1 day',1],['1 week',7],['1 month',30],['3 months',90],['1 year',365]];
+  function num(id){var v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0}
+  function calc(){
+    var q=num('rate'),t=num('days'),I=num('intensity'),g=q*1440*t;
+    $('o-water').textContent=nf0.format(g);
+    $('o-energy').textContent=nf.format(g*I/1e6);
+    $('o-rows').innerHTML=spans.map(function(s){var w=q*1440*s[1];return '<tr><td>'+s[0]+'</td><td>'+nf0.format(w)+' gal</td><td>'+nf.format(w*I/1e6)+' kWh</td></tr>'}).join('');
+  }
+  ['rate','days','intensity'].forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc)});
+  calc();
 
   /* Repeat-pass comparison, simulated */
   var w=300,h=170;
@@ -327,5 +505,6 @@ footer ol{margin:0;padding-left:18px;display:grid;gap:6px;font-size:13px;line-he
   draw('c1',p1);draw('c2',p2);draw('c3',df,true);
 })();
 </script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
