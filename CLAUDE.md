@@ -1,22 +1,24 @@
-# Aquira site
+# Aquira website
 
-Marketing site for Aquira (aquiralab.com): software that compares repeated vehicle-mounted ground-penetrating radar surveys to find underground water leaks.
+Aquira is working on finding hidden leaks in water networks from the surface. This is its four-page site. `README.md` says how to run it, what is where, and how to change things.
 
-## Layout
-- `index.html` is the whole site. CSS, JS and inline SVG are all in this one file, and there is no build step or dependencies. The only external resource is Google Fonts (Bricolage Grotesque for display, Figtree for body).
-- `CNAME` sets the custom domain `aquiralab.com`. Don't remove or rename it.
-- Sections (by `id`): top, losses, change (canvas repeat-scan demo), energy (leak cost calculator), how, testing, team, faq, contact, references.
+## Do not disturb the live site
+- `index.html` and `CNAME` at the top level are what aquiralab.com serves now, by GitHub Pages from `main`. **Every push to `main` goes live.** Leave both files alone until asked to put the new site live.
+- The repository is public: anything pushed can be read by anyone.
 
-## Deploy
-- GitHub Pages ("legacy" build) serves `main` from `/`. **Every push to `main` goes live.** We commit and push directly to `main`, so preview locally before pushing.
-- Anything committed to the repo root is publicly served, so keep internal notes and drafts out of it.
+## How it is built
+- `tools/build.mjs` has no dependencies. It writes four real files, each holding all four pages; `<html data-view>` picks one. So pages work with scripts blocked, and `src/site.js` can switch between them without a load.
+- Words live only in `words/*.md` and `content.mjs`, never in `src/`. The words in `words/` are settled: do not reword them unasked.
+- Pictures are cut out, so the background is one setting (`colors` in `content.mjs`). `src/scene.js` draws them with WebGL over an ordinary `<img>`, which stays if anything fails.
+- After changing layout run `npm run check` and look at the screenshots, phone sizes included.
 
-## Local preview
-```
-python3 -m http.server 8000 --bind 127.0.0.1   # then open http://127.0.0.1:8000
-```
-
-## Conventions
-- Design tokens live in `:root` CSS variables (white / navy `#0a1c44` / cobalt `#1549e6`). Reuse them rather than adding new colors.
-- Claims cite numbered references (`<sup><a href="#ref-N">`) into the `#references` list. Keep the numbering in sync when you add or remove a citation.
-- The page was originally exported from a Claude artifact. The `claude:search` meta tag and the final `<script type="module">` (`self.claude?.hot`) are artifact runtime leftovers and do nothing on the live site.
+## Rules
+- Say what Aquira **is working on**; never "we detect", "our system", accuracy figures, stage or time words, or named customers and markets. American spelling, metric units.
+- No footnotes and no footer on the pages. Where each claim comes from is recorded privately, outside this repository; do not add sourcing notes here.
+- What the number on Problem means stands beside it, not in the text.
+- The email is on Contact only.
+- Home and Contact fit one screen. Problem and Approach scroll down when the screen is too small, never sideways.
+- A different picture on each page. They are plainly drawn, with no text in them, nothing that looks like instrument output or a real measurement, and no device shown as Aquira's. What they show must make physical sense: a main runs along under its road.
+- When a picture has a flaw, generate it again; do not retouch it by hand.
+- Movement answers the visitor's pointer. Honor `prefers-reduced-motion`.
+- The look should suit government utilities: calm and clear before clever.

@@ -1,0 +1,11 @@
+{
+  "name": "table",
+  "model": "gpt-image-2.6-sunburst",
+  "size": "2048x1536",
+  "quality": "high",
+  "references": [
+    "an earlier drawing in the same style"
+  ],
+  "created": "2026-12-21T20:29:17",
+  "prompt": "Redraw this picture. Keep the same four people with their faces, clothes and poses, the same map, cups, notebook, helmet, tree, planter, paving, colours, line style, angle, size and flat yellow background. Correct only the furniture:\n\nTHE TABLE is a plain, solid rectangular table built the ordinary way: a rectangular top with exactly four identical straight square legs, one directly under each corner, flush with the corner. The legs are vertical and all the same length. Seen from this angle: the leg under the corner nearest the viewer is fully visible, going straight down from that corner to the paving, and is the lowest in the picture; the leg under the right-hand corner is visible, and ends higher up in the picture; the leg under the left-hand corner is mostly hidden behind the seated worker's legs; the leg under the far corner is hidden behind the table top. There are no other legs, none along the sides and none in the middle. Under the table one sees paving and soft shade.\n\nTHE EMPTY CHAIR stands on the paving at the middle of the table's long front right side, facing the table, pulled out a little, its back toward the viewer. It is clearly to the right of the nearest table leg and to the left of the right-hand table leg, so that it overlaps neither. It has four straight legs."
+}

@@ -1,0 +1,575 @@
+/* The Aquira site. One flat color behind everything, dark ink, heavy grotesque
+   type, one picture to a page.
+
+   Home and Contact fit one screen. Problem and Approach fit one screen where
+   there is room, and otherwise scroll down the page. Nothing scrolls sideways.
+
+   --ground and --ink are written into the page from `colors` in content.mjs. */
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("fonts/bricolage.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("fonts/instrument-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --display: "Bricolage Grotesque", "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+
+  --pad: clamp(1.25rem, 0.6rem + 2.6vw, 3.5rem);
+  --pad-top: clamp(1.1rem, 0.5rem + 2vw, 2.25rem);
+
+  /* Sizes follow the width of the screen, and give way on short ones. */
+  --fs-headline: clamp(1.6rem, min(0.95rem + 3.1vw, 8.6svh), 4rem);
+  --fs-subline: clamp(1.05rem, 0.92rem + 0.6vw, 1.45rem);
+  --fs-text: clamp(1rem, 0.74rem + 0.36vw, 1.12rem);
+}
+
+/* ── The page ────────────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* On large screens everything grows together, so a page keeps its
+     proportions instead of shrinking into a corner. */
+  font-size: clamp(100%, 0.5rem + 0.55vw, 137.5%);
+}
+body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  margin: 0;
+  padding: var(--pad-top) var(--pad) 0;
+  overflow-x: clip;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+html[data-view="home"] body {
+  height: 100svh;
+  overflow: hidden;
+}
+html[data-view="approach"] body,
+html[data-view="contact"] body {
+  padding-bottom: clamp(1.4rem, 4svh, 2.6rem);
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+a {
+  color: inherit;
+}
+[hidden] {
+  display: none !important;
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+::selection {
+  background: var(--ink);
+  color: var(--ground);
+}
+/* Read out, not shown. */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Which page is showing. */
+.view {
+  display: none;
+}
+.view:focus {
+  outline: none;
+}
+html[data-view="home"] .view[data-for="home"] {
+  display: block;
+}
+html[data-view="contact"] .view[data-for="contact"] {
+  display: block;
+}
+html:not([data-view="home"]) .stage,
+html:not([data-view="contact"]) .email,
+html:not([data-view="contact"]) .table {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .view,
+  html[data-view="home"] .home {
+    animation: appear 0.3s ease-out both;
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+/* ── The name and the three choices ──────────────────────────────────────── */
+
+.top,
+.views,
+.email {
+  position: relative;
+  z-index: 1; /* above the block on Home */
+}
+.top {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  gap: clamp(1.75rem, 4.5vw, 4rem);
+}
+.brand {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.42rem;
+  letter-spacing: -0.035em;
+  text-decoration: none;
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem clamp(1.1rem, 2.4vw, 2.2rem);
+  font-weight: 560;
+}
+.nav a {
+  padding: 0.35rem 0;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+  transition: background-size 0.18s ease-out;
+}
+.nav a:hover,
+.nav a[aria-current="page"] {
+  background-size: 100% 1.5px;
+}
+
+/* ── Words ───────────────────────────────────────────────────────────────── */
+
+.headline,
+.subline,
+.long-head,
+.count,
+.email {
+  font-family: var(--display);
+}
+.headline {
+  font-weight: 780;
+  font-size: var(--fs-headline);
+  line-height: 0.98;
+  letter-spacing: -0.042em;
+  text-wrap: balance;
+}
+.subline {
+  margin-top: clamp(0.9rem, 2.6svh, 1.5rem);
+  font-weight: 500;
+  font-size: var(--fs-subline);
+  line-height: 1.26;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+.long-head {
+  font-weight: 760;
+  letter-spacing: -0.036em;
+  text-wrap: balance;
+}
+.long-body p {
+  font-size: var(--fs-text);
+  font-weight: 450;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.long-body p + p {
+  margin-top: 0.85em;
+}
+
+/* ── Pictures ────────────────────────────────────────────────────────────── */
+
+/* The <img> shows until scene.js has drawn the same picture on the canvas, or
+   if it never does. */
+.scene {
+  position: relative;
+  overflow: hidden;
+}
+.scene img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* If it fails to load, its description must not print over the page. */
+  color: transparent;
+  font-size: 0;
+}
+.scene canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+}
+.scene.scene-live canvas {
+  display: block;
+}
+.scene.scene-live img {
+  visibility: hidden;
+}
+
+/* ── Home ────────────────────────────────────────────────────────────────── */
+
+.stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+/* The block fills about two thirds of its picture's width, at the right; the
+   rest is empty, and the words sit there. */
+.home {
+  --w: min(94vw, 152svh);
+  position: absolute;
+  right: 1.6vw;
+  top: calc(52svh - var(--w) * 0.28125);
+  width: var(--w);
+  aspect-ratio: 16 / 9;
+}
+html[data-view="home"] .views {
+  margin-top: clamp(1.4rem, 15svh, 10rem);
+}
+.view[data-for="home"] .headline {
+  max-width: min(8.6em, 36vw);
+  font-size: clamp(1.9rem, min(1rem + 3.5vw, 10svh), 4.6rem);
+}
+.view[data-for="home"] .subline {
+  max-width: min(27ch, 30vw);
+}
+
+/* ── Problem ─────────────────────────────────────────────────────────────── */
+
+html[data-view="problem"] .views,
+html[data-view="approach"] .views {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+html[data-view="problem"] .views {
+  margin-top: clamp(1rem, 3.4svh, 3rem);
+}
+html[data-view="problem"] .view[data-for="problem"] {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The number and what it is, side by side, read as one sentence. The number
+   starts at zero when the page opens and is in the millions within a second.
+   It is as large as the screen allows beside its words (--says-w); once it
+   needs more room, each new digit makes it step down a size. site.js sets
+   --count-em, its width in ems, from the cell widths below. */
+.count {
+  --says-w: clamp(15rem, 27vw, 25rem);
+  --gap: clamp(1rem, 2vw, 2rem);
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--gap);
+}
+.count-figure {
+  --room: calc(100vw - 2 * var(--pad) - var(--says-w) - var(--gap));
+  --em: calc(max(var(--count-em, 4.7), 4.7) + 0.12);
+  flex: none;
+  font-weight: 800;
+  font-size: min(calc(var(--room) / var(--em)), 19svh);
+  line-height: 0.86;
+  white-space: nowrap;
+}
+.count-digits {
+  display: inline-flex;
+  cursor: pointer;
+}
+.count-digits i {
+  width: 0.59em;
+  font-style: normal;
+  text-align: center;
+}
+.count-digits i.sep {
+  width: 0.28em;
+}
+.count-says {
+  max-width: var(--says-w);
+  font-weight: 700;
+  font-size: clamp(1.15rem, 0.65rem + 1.3vw, 2.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+/* Not running (reduced motion, scripts blocked): a sentence instead. */
+.count:not(.is-live) {
+  display: block;
+}
+.count:not(.is-live) .count-figure {
+  font-weight: 780;
+  font-size: clamp(2rem, min(1rem + 4.4vw, 11svh), 5.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  white-space: normal;
+}
+.count:not(.is-live) .count-says {
+  max-width: none;
+  margin-top: 0.35rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .count-figure {
+    transition: font-size 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}
+/* A click on the number pauses it. The button is for the keyboard. */
+.count-pause {
+  appearance: none;
+  position: absolute;
+  left: 0;
+  top: 100%;
+  padding: 0.2rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 0.9rem/1.4 var(--sans);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.count-pause:not(:focus-visible) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.view[data-for="problem"] .long-head {
+  margin-top: clamp(1.4rem, 4.4svh, 3.2rem);
+  font-size: clamp(1.5rem, 0.9rem + 1.5vw, 2.6rem);
+  line-height: 1.06;
+}
+.view[data-for="problem"] .long-body {
+  margin-top: clamp(0.8rem, 2svh, 1.4rem);
+  max-width: 82rem;
+  columns: 2;
+  column-gap: clamp(1.8rem, 3.6vw, 3.6rem);
+}
+.view[data-for="problem"] .long-body p {
+  break-inside: avoid;
+  margin: 0 0 0.85em;
+}
+/* The street runs off both sides of the screen and stands on its bottom edge. */
+.street {
+  flex: none;
+  margin: auto calc(-1 * var(--pad)) 0;
+  aspect-ratio: 4744 / 848;
+}
+
+/* ── Approach ────────────────────────────────────────────────────────────── */
+
+html[data-view="approach"] .views {
+  margin-top: clamp(1.25rem, 7svh, 5.5rem);
+}
+html[data-view="approach"] .view[data-for="approach"] {
+  display: grid;
+  grid-template-columns: min(34rem, 43vw) minmax(0, 1fr);
+  column-gap: clamp(1.5rem, 3.4vw, 4rem);
+  align-items: start;
+}
+.view[data-for="approach"] .long-head {
+  grid-column: 1;
+  font-size: clamp(2rem, 1rem + 2.9vw, 4.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.042em;
+}
+.view[data-for="approach"] .long-body {
+  grid-column: 1;
+  margin-top: clamp(1rem, 3.2svh, 2rem);
+}
+.map {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  margin-right: calc(-0.55 * var(--pad));
+  aspect-ratio: 2016 / 1309;
+}
+
+/* ── Contact ─────────────────────────────────────────────────────────────── */
+
+html[data-view="contact"] .views {
+  margin-top: clamp(1.25rem, 9svh, 6.5rem);
+}
+.view[data-for="contact"] .headline {
+  max-width: 42vw;
+  font-size: calc(var(--fs-headline) * 1.3);
+}
+.view[data-for="contact"] .subline {
+  max-width: 42vw;
+  font-size: calc(var(--fs-subline) * 1.15);
+}
+.email {
+  margin-top: clamp(1.2rem, 5svh, 3rem);
+  font-size: clamp(1.35rem, 0.8rem + 1.9vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.email a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.24em;
+}
+.email a:hover {
+  text-decoration-thickness: 2px;
+}
+.table {
+  --w: min(49vw, 96svh);
+  position: absolute;
+  right: var(--pad);
+  top: calc(47svh - var(--w) * 0.41);
+  width: var(--w);
+  aspect-ratio: 1805 / 1480;
+}
+
+/* ── Upright screens: the picture under the words ────────────────────────── */
+
+@media (orientation: portrait) {
+  .home {
+    --w: min(142vw, 106svh);
+    top: auto;
+    right: calc((100vw - var(--w) * 0.68) / 2);
+    bottom: calc(var(--w) * -0.005);
+  }
+  html[data-view="home"] .views {
+    margin-top: clamp(1rem, 6svh, 5rem);
+  }
+  .view[data-for="home"] .headline {
+    max-width: 9em;
+    font-size: clamp(2.2rem, min(1rem + 7vw, 8svh), 5rem);
+  }
+  .view[data-for="home"] .subline {
+    max-width: 30ch;
+  }
+  .table {
+    --w: min(100%, 56svh);
+    position: relative;
+    right: auto;
+    top: auto;
+    align-self: center;
+    margin-top: auto;
+  }
+  .view[data-for="contact"] .headline,
+  .view[data-for="contact"] .subline {
+    max-width: 34ch;
+  }
+}
+
+/* ── Narrow screens: one column, and the page scrolls ────────────────────── */
+
+@media (max-width: 1000px) {
+  html[data-view="approach"] .view[data-for="approach"] {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .map {
+    order: 1;
+    align-self: stretch;
+    margin: clamp(1.2rem, 4svh, 2.2rem) calc(-0.6 * var(--pad)) 0;
+  }
+  .view[data-for="approach"] .long-body {
+    order: 2;
+    max-width: 40rem;
+    margin-top: clamp(1.2rem, 4svh, 2.2rem);
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --fs-text: 1.06rem;
+  }
+  .top {
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  html[data-view="problem"] body {
+    padding-bottom: 1.6rem;
+  }
+  /* The number over its words. */
+  .count {
+    display: block;
+  }
+  .count-figure {
+    --room: calc(100vw - 2 * var(--pad));
+  }
+  .count-says {
+    margin-top: 0.7rem;
+    max-width: 24em;
+    font-size: 1.2rem;
+  }
+  .view[data-for="problem"] .long-head {
+    font-size: clamp(1.6rem, 7.4vw, 2.4rem);
+  }
+  /* The shorter piece of street, straight after the headline. */
+  .street {
+    order: 1;
+    margin-top: 1.4rem;
+    aspect-ratio: 1536 / 999;
+  }
+  .view[data-for="problem"] .long-body {
+    order: 2;
+    columns: 1;
+    max-width: 40rem;
+    margin-top: 1.5rem;
+  }
+  /* Only Home's picture is drawn live here (see pictures.js); these go back to
+     the plain one if the window was wider before. */
+  .scene:not(.home).scene-live canvas {
+    display: none;
+  }
+  .scene:not(.home).scene-live img {
+    visibility: visible;
+  }
+}
+/* The smallest phones: the name and the three choices stay on one line. */
+@media (max-width: 380px) {
+  .nav {
+    column-gap: 0.85rem;
+    font-size: 0.94rem;
+  }
+}
+
+/* ── A phone on its side ─────────────────────────────────────────────────── */
+
+@media (max-height: 560px) and (orientation: landscape) {
+  /* The choices stay beside the name: the block has the right-hand side. */
+  html[data-view="home"] .top {
+    justify-content: flex-start;
+    gap: clamp(1.5rem, 4.5vw, 4rem);
+  }
+  html[data-view="home"] .views {
+    margin-top: clamp(0.6rem, 8svh, 2.4rem);
+  }
+  .count-figure {
+    font-size: min(calc(var(--room) / var(--em)), 34svh);
+  }
+}
