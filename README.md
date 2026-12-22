@@ -39,6 +39,10 @@ Takes a screenshot of every page at nine screen sizes, into `screenshots/`, and 
 
 `tools/generate-picture.py` draws one with OpenAI's image API (the key is read from the environment and never stored). `tools/make-pictures.py` cuts the drawings out of their background and writes what the pages load. The site itself never calls the API.
 
-## The live site
+## Publishing
 
-`index.html` and `CNAME` at the top level are the site now at aquiralab.com, which GitHub Pages serves from `main`. They are untouched here. This new site is not live, and merging this branch does not make it live: that takes a separate step, to have Pages serve what `npm run build` makes.
+GitHub Pages hosts the site at aquiralab.com. `.github/workflows/publish.yml` builds every push, on any branch, so a build that fails shows up on GitHub. A push to `main` is also published, usually within a few minutes.
+
+This needs two things set by the repository's owner, under Settings > Pages: Source is "GitHub Actions", and the custom domain is `aquiralab.com`.
+
+Until this branch is merged into `main`, the live site is the old page: `index.html` and `CNAME` at the top level. Once the new site is live nothing uses those two files, and they can be deleted.

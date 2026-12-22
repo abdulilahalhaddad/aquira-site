@@ -3,7 +3,9 @@
 Aquira is working on finding hidden leaks in water networks from the surface. This is its four-page site. `README.md` says how to run it, what is where, and how to change things.
 
 ## Do not disturb the live site
-- `index.html` and `CNAME` at the top level are what aquiralab.com serves now, by GitHub Pages from `main`. **Every push to `main` goes live.** Leave both files alone until asked to put the new site live.
+- aquiralab.com is served by GitHub Pages from `main`. **Every push to `main` goes live.** Merging the new site into `main` is the launch: do not do it until asked.
+- `.github/workflows/publish.yml` builds every branch and publishes `main` only. It takes effect once the owner sets Pages > Source to "GitHub Actions".
+- Until the launch, `index.html` and `CNAME` at the top level are the live site. Leave both alone.
 - The repository is public: anything pushed can be read by anyone.
 
 ## How it is built
