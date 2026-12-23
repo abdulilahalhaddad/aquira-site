@@ -43,6 +43,6 @@ Takes a screenshot of every page at nine screen sizes, into `screenshots/`, and 
 
 GitHub Pages hosts the site at aquiralab.com. `.github/workflows/publish.yml` builds every push, on any branch, so a build that fails shows up on GitHub. A push to `main` is also published, usually within a few minutes.
 
-This needs two things set by the repository's owner, under Settings > Pages: Source is "GitHub Actions", and the custom domain is `aquiralab.com`.
+The repository's owner sets the rest under Settings > Pages: Source is "GitHub Actions", the custom domain is `aquiralab.com`, and "Enforce HTTPS" is on. The domain's own records are at GoDaddy.
 
-Until this branch is merged into `main`, the live site is the old page: `index.html` and `CNAME` at the top level. Once the new site is live nothing uses those two files, and they can be deleted.
+To undo a change, revert its commit and push.
